@@ -12,6 +12,8 @@ find . -type f | while read -r f; do
 done
 [[ -f $HOME/.zshrc ]] && cp "$HOME/.zshrc" "$HOME/.zshrc.bak.$TS"
 cp "$DIR/zshrc" "$HOME/.zshrc"
+mkdir -p "$HOME/.local/bin" && cp "$DIR"/bin/* "$HOME/.local/bin/"
+systemctl --user daemon-reload && systemctl --user enable --now trash-cleanup.timer || true
 while read -r id url; do
   [[ -d $HOME/.config/omarchy/plugins/$id ]] || git clone "$url" "$HOME/.config/omarchy/plugins/$id"
 done < "$DIR/plugins.txt"

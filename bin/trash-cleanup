@@ -1,0 +1,16 @@
+#!/bin/bash
+# Remove itens da lixeira apagados há mais de N dias (padrão 60), usando DeletionDate do .trashinfo
+DAYS=${1:-60}
+TRASH="$HOME/.local/share/Trash"
+cutoff=$(date -d "-$DAYS days" +%s)
+shopt -s nullglob
+for info in "$TRASH/info/"*.trashinfo; do
+  d=$(grep -m1 '^DeletionDate=' "$info" | cut -d= -f2)
+  [ -z "$d" ] && continue
+  ts=$(date -d "$d" +%s 2>/dev/null) || continue
+  if [ "$ts" -lt "$cutoff" ]; then
+    name=$(basename "$info" .trashinfo)
+    rm -rf -- "$TRASH/files/$name" && rm -f -- "$info"
+    echo "Removido: $name"
+  fi
+done

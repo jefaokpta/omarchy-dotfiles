@@ -1,0 +1,6 @@
+[Unit]
+Description=Apaga itens da lixeira com mais de 60 dias
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/trash-cleanup 60

@@ -9,6 +9,7 @@ Minhas preferências do desktop [Omarchy](https://omarchy.org/) (v4.5).
 - **Terminais:** foot e ghostty usando zsh
 - **zsh:** Oh My Zsh com `fzf`, menu de completar navegável, completar sem diferenciar maiúsculas, `zsh-autosuggestions`, `zsh-syntax-highlighting` e `zsh-completions`
 - **Outros:** git, tmux, starship, nvim, zshrc, branding, hook `theme-set` do owe, hook `post-update` que atualiza os Flatpaks
+- **Lixeira:** timer diário (`trash-cleanup.timer`) apaga itens que estão na lixeira há mais de 60 dias (script em `bin/trash-cleanup`)
 
 ## Como restaurar
 
@@ -23,10 +24,11 @@ cd omarchy-dotfiles
 O script:
 1. Copia tudo de `config/` para `~/.config/` e o `zshrc` para `~/.zshrc`, salvando antes um backup `.bak.<timestamp>` de cada arquivo que for sobrescrever.
 2. Clona os plugins da barra listados em `plugins.txt`.
-3. Instala os pacotes de plugins do zsh.
-4. Instala o web app do Google Chat.
-5. Aplica o tema Hackerman e a fonte GeometricJetBrainsMono Nerd Font.
-6. Recarrega o Hyprland e mostra os erros de config, se tiver algum.
+3. Copia `bin/` para `~/.local/bin/` e ativa o timer de limpeza da lixeira.
+4. Instala os pacotes de plugins do zsh.
+5. Instala o web app do Google Chat.
+6. Aplica o tema Hackerman e a fonte GeometricJetBrainsMono Nerd Font.
+7. Recarrega o Hyprland e mostra os erros de config, se tiver algum.
 
 Depois:
 - Instale o Superwhisper à parte, porque o plugin `superwhisper-panel` não vem neste repo.
