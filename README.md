@@ -9,6 +9,7 @@ Minhas preferências do desktop [Omarchy](https://omarchy.org/) (v4.5).
 - **Terminais:** foot e ghostty usando zsh
 - **zsh:** Oh My Zsh com `fzf`, menu de completar navegável, completar sem diferenciar maiúsculas, `zsh-autosuggestions`, `zsh-syntax-highlighting` e `zsh-completions`
 - **Outros:** git, tmux, starship, nvim, zshrc, branding, hook `theme-set` do owe, hook `post-update` que atualiza os Flatpaks
+- **Folio:** pastas sempre antes dos arquivos (`foldersFirst=true`), visualização em colunas
 - **Lixeira:** timer diário (`trash-cleanup.timer`) apaga itens que estão na lixeira há mais de 60 dias (script em `bin/trash-cleanup`)
 
 ## Como restaurar
